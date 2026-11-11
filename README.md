@@ -35,28 +35,6 @@ There is no live version any more. The site ran on a university server that has 
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    subgraph CLIENT["Browser"]
-        VISITOR["Visitor<br/>browse, search, download"]
-        USER["Registered user<br/>register, log in, edit a CV"]
-    end
-    subgraph APP["Apache and PHP 8.2 (public/)"]
-        PAGES["index, cv, register, login,<br/>dashboard, update"]
-        EXPORT["export_cv.php<br/>mPDF via Composer"]
-        CONTACT["contact_handler.php<br/>PHP mail()"]
-        DB["db.php<br/>one PDO connection, credentials in config.php"]
-    end
-    VISITOR --> PAGES
-    USER -- "session, CSRF token, lockout" --> PAGES
-    PAGES --> DB
-    EXPORT --> DB
-    DB -- "prepared statements" --> MYSQL[("MySQL<br/>users, CVs, view counts")]
-    PAGES -- "profile pictures" --> UPLOADS["public/uploads/<br/>gitignored"]
-    VISITOR -- "download" --> EXPORT -- "PDF" --> VISITOR
-    VISITOR -- "contact form with honeypot" --> CONTACT -- "enquiry" --> MAIL["Mail to the contact address"]
-```
-
 Every page is a plain PHP file under `public/`, served directly by Apache. They share one PDO connection from `db.php` and every query is a prepared statement. PDF export builds the CV as HTML and hands it to mPDF, so no login is needed to download.
 
 ---
@@ -83,11 +61,11 @@ See [DOCUMENTATION.md](DOCUMENTATION.md) for the full feature list, security imp
 
 <div align="center">
 
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="60"/> | <img src="https://techstack-generator.vercel.app/mysql-icon.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="60"/> | <img src="https://techstack-generator.vercel.app/js-icon.svg" width="60"/> |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static/mysql-icon.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static/js-icon.svg" width="60"/> |
 |:---:|:---:|:---:|:---:|:---:|
 | **PHP 8.2** | **MySQL** | **HTML5** | **CSS3** | **JavaScript** |
 
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="60"/> | <img src="https://techstack-generator.vercel.app/github-icon.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" width="60"/> | <img src="https://cdn.simpleicons.org/xampp" width="60"/> |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static/github-icon.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg" width="60"/> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" width="60"/> | <img src="https://cdn.simpleicons.org/xampp" width="60"/> |
 |:---:|:---:|:---:|:---:|:---:|
 | **Git** | **GitHub** | **Composer** | **Apache** | **XAMPP** |
 
